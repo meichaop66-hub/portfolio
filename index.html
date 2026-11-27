@@ -26,6 +26,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --ink: #1b1b1b;
+    --ink-80: rgba(27,27,27,0.78);
     --ink-60: rgba(27,27,27,0.60);
     --ink-50: rgba(27,27,27,0.50);
     --ink-40: rgba(27,27,27,0.40);
@@ -40,7 +41,7 @@
     line-height: 1.8;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 160px 64px 192px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 192px 64px 240px; }
 
   /* ===== 首屏：图录题签 + 大字 + 印 ===== */
   .cover-tag {
@@ -68,25 +69,25 @@
   .intent b { color: var(--ink); font-weight: 700; }
   .intent .dash { color: var(--ink-40); }
 
-  /* ===== 扉页：策展理念 ===== */
-  .manifesto { margin-top: 96px; max-width: 640px; }
+  /* ===== 扉页：策展理念（右移，与左对齐的姓名做非对称平衡） ===== */
+  .manifesto { margin-top: 128px; max-width: 640px; margin-left: auto; }
   .manifesto .tag { font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em; }
   .manifesto h2 {
     font-family: "Noto Serif CJK SC", serif;
     font-size: 56px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3;
     margin-top: 24px;
   }
-  .manifesto p { margin-top: 24px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.02em; line-height: 1.9; max-width: 480px; }
+  .manifesto p { margin-top: 24px; font-size: 15px; color: var(--ink-80); letter-spacing: 0.02em; line-height: 1.9; max-width: 440px; }
 
   /* ===== 作品区 ===== */
-  .works { margin-top: 240px; display: flex; flex-direction: column; gap: 160px; }
+  .works { margin-top: 320px; display: flex; flex-direction: column; gap: 240px; }
   .card {
     position: relative;
     display: grid;
     grid-template-columns: 24px 320px 1fr;
     column-gap: 0;
     align-items: stretch;
-    min-height: 432px;
+    min-height: 496px;
   }
   /* 竖排标签：日本语法点，立于物件左侧 */
   .card .vtag {
@@ -97,11 +98,11 @@
   /* 展台：物件立于发丝基线上，底部对齐 */
   .card .stage {
     display: flex; align-items: flex-end; justify-content: center;
-    height: 432px;
-    padding-bottom: 40px;
+    height: 496px;
+    padding-bottom: 48px;
   }
   .card .stage img {
-    display: block; max-width: 248px; max-height: 296px; width: auto; height: auto;
+    display: block; max-width: 288px; max-height: 352px; width: auto; height: auto;
     filter: drop-shadow(0 12px 20px rgba(27,27,27,0.08)) drop-shadow(0 2px 5px rgba(27,27,27,0.04));
   }
   /* 颜料点物件：画家测测六色，降饱和灰调 */
@@ -137,7 +138,7 @@
     font-size: 40px; font-weight: 700; color: var(--ink);
     margin-top: 8px; letter-spacing: 0.05em; line-height: 1.3;
   }
-  .card p { margin-top: 20px; font-size: 14px; color: var(--ink-60); max-width: 368px; letter-spacing: 0.02em; line-height: 1.9; }
+  .card p { margin-top: 20px; font-size: 14px; color: var(--ink-80); max-width: 368px; letter-spacing: 0.02em; line-height: 1.9; }
   .card p b { color: var(--ink); font-weight: 700; }
   .card p.credo {
     font-family: "Noto Serif CJK SC", serif;
@@ -163,7 +164,7 @@
     margin-top: 16px;
   }
   .how ul { list-style: none; margin-top: 40px; }
-  .how li { font-size: 15px; color: var(--ink-60); letter-spacing: 0.02em; margin-top: 24px; padding-left: 24px; position: relative; }
+  .how li { font-size: 15px; color: var(--ink-80); letter-spacing: 0.02em; margin-top: 24px; padding-left: 24px; position: relative; }
   .how li::before { content: "·"; position: absolute; left: 0; color: var(--ink-40); }
   .how li b { color: var(--ink); font-weight: 700; }
 
@@ -179,30 +180,31 @@
   .contact a { font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.08em; }
   .contact p.sub a { font-size: 12px; font-weight: 400; color: var(--ink-60); }
 
-  /* ===== 移动端：单列重排，同一套语言 ===== */
+  /* ===== 移动端：独立刊物式重排，不是桌面压缩版 ===== */
   @media (max-width: 768px) {
-    .wrap { padding: 64px 24px 96px; }
+    .wrap { padding: 96px 24px 128px; }
     .name { font-size: 64px; }
     .seal { width: 32px; height: 32px; font-size: 11px; margin-top: 4px; }
-    .intent { margin-top: 24px; flex-wrap: wrap; gap: 8px; font-size: 13px; }
-    .manifesto { margin-top: 48px; }
+    .intent { margin-top: 32px; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+    .manifesto { margin-top: 96px; margin-left: 0; }
     .manifesto h2 { font-size: 32px; }
-    .works { margin-top: 120px; gap: 128px; }
+    .works { margin-top: 160px; gap: 160px; }
     .card { grid-template-columns: 1fr; min-height: auto; }
-    .card .vtag { writing-mode: horizontal-tb; padding: 0 0 16px; }
-    .card .stage { height: auto; padding: 24px 0 40px; }
-    .card .stage img { max-width: 200px; max-height: 240px; }
-    .obj-galaxy { width: 200px; height: 200px; margin-bottom: 0; }
-    .obj-dots { grid-template-columns: repeat(3, 36px); gap: 32px; }
-    .obj-dots i { width: 36px; height: 36px; }
+    .card .vtag { writing-mode: horizontal-tb; padding: 0 0 24px; }
+    .card .stage { height: auto; padding: 40px 0 56px; }
+    .card .stage img { max-width: 264px; max-height: 320px; }
+    .obj-galaxy { width: 224px; height: 224px; margin-bottom: 0; }
+    .obj-dots { grid-template-columns: repeat(3, 40px); gap: 40px; }
+    .obj-dots i { width: 40px; height: 40px; }
     .card .info { padding-left: 0; padding-bottom: 0; }
     .card h3 { font-size: 28px; }
     .card p.credo { font-size: 16px; }
     .card p { max-width: none; }
-    .how { margin-top: 128px; }
+    .card a { margin-top: 32px; }
+    .how { margin-top: 160px; }
     .how h2 { font-size: 24px; }
-    .contact { margin-top: 96px; }
-    .colophon { margin-top: 96px; }
+    .contact { margin-top: 128px; }
+    .colophon { margin-top: 128px; }
   }
 </style>
 </head>
