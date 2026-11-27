@@ -8,12 +8,12 @@
   设计规格（模数系统，一切尺寸可复算）
   ─────────────────────────────
   基模数 M = 8px；全部间距与尺寸为 M 的整数倍。
-  字阶（四档）：96 / 40 / 15 / 12
+  字阶（五档）：96 / 40 / 20 / 15 / 12
   间距序列：8 · 16 · 24 · 40 · 64 · 96
   版心：1040 = 64(边距) ×2 + 320(物件列) + 64(沟) + 528(文字列)
   线：零。秩序全部来自对齐、字距与留白
   圆角：卡 8(=M)，印 2
-  字距：标题 0.18em，标签 0.32em
+  字距：大字收紧（标题 0.05em），小字放松（标签 0.32em）；行高 1.9
   色：墨 #1b1b1b · 纸 #f4f2ec · 朱 #b53225（全页唯一彩）
 -->
 <style>
@@ -21,6 +21,7 @@
   :root {
     --ink: #1b1b1b;
     --ink-60: rgba(27,27,27,0.60);
+    --ink-50: rgba(27,27,27,0.50);
     --ink-40: rgba(27,27,27,0.40);
     --hairline: rgba(27,27,27,0.12);
     --paper: #ffffff;
@@ -39,7 +40,7 @@
   .name-row { display: flex; align-items: flex-start; gap: 24px; }
   .name {
     font-family: "Noto Serif CJK SC", serif;
-    font-size: 96px; font-weight: 700; letter-spacing: 0.18em;
+    font-size: 96px; font-weight: 700; letter-spacing: 0.06em;
     color: var(--ink); line-height: 1;
   }
   .seal {
@@ -52,7 +53,7 @@
     writing-mode: vertical-rl;
   }
   .intent {
-    margin-top: 40px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.08em;
+    margin-top: 40px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.02em;
     display: flex; align-items: baseline; gap: 16px;
   }
   .intent b { color: var(--ink); font-weight: 700; }
@@ -63,13 +64,13 @@
   .manifesto .tag { font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em; }
   .manifesto h2 {
     font-family: "Noto Serif CJK SC", serif;
-    font-size: 40px; font-weight: 700; letter-spacing: 0.18em; line-height: 1.3;
+    font-size: 40px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3;
     margin-top: 16px;
   }
-  .manifesto p { margin-top: 24px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.06em; line-height: 2.1; }
+  .manifesto p { margin-top: 24px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.02em; line-height: 1.9; max-width: 480px; }
 
   /* ===== 作品区 ===== */
-  .works { margin-top: 200px; display: flex; flex-direction: column; gap: 200px; }
+  .works { margin-top: 240px; display: flex; flex-direction: column; gap: 160px; }
   .card {
     position: relative;
     display: grid;
@@ -118,16 +119,21 @@
     padding-bottom: 40px;
   }
   .card .tag { font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em; }
+  .card .no {
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 12px; color: var(--ink-40); letter-spacing: 0.18em;
+  }
   .card h3 {
     font-family: "Noto Serif CJK SC", serif;
     font-size: 40px; font-weight: 700; color: var(--ink);
-    margin-top: 16px; letter-spacing: 0.18em; line-height: 1.3;
+    margin-top: 8px; letter-spacing: 0.05em; line-height: 1.3;
   }
-  .card p { margin-top: 24px; font-size: 14px; color: var(--ink-60); max-width: 400px; letter-spacing: 0.06em; line-height: 2.1; }
+  .card p { margin-top: 20px; font-size: 14px; color: var(--ink-60); max-width: 368px; letter-spacing: 0.02em; line-height: 1.9; }
   .card p b { color: var(--ink); font-weight: 700; }
   .card p.credo {
     font-family: "Noto Serif CJK SC", serif;
-    font-size: 14px; color: var(--ink-40); letter-spacing: 0.08em; line-height: 1.9;
+    font-size: 20px; color: var(--ink-50); letter-spacing: 0.02em; line-height: 1.7;
+    margin-top: 32px;
   }
   .card a {
     display: inline-block; margin-top: 40px; font-size: 12px; font-weight: 400; color: var(--ink-60);
@@ -141,10 +147,10 @@
   }
 
   /* ===== 我怎么工作：纯文字，零线段 ===== */
-  .how { margin-top: 160px; max-width: 640px; }
+  .how { margin-top: 240px; max-width: 640px; }
   .how h2 {
     font-family: "Noto Serif CJK SC", serif;
-    font-size: 40px; font-weight: 700; letter-spacing: 0.18em; line-height: 1.3;
+    font-size: 40px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3;
     margin-top: 16px;
   }
   .how ul { list-style: none; margin-top: 40px; }
@@ -176,6 +182,7 @@
     .obj-dots i { width: 36px; height: 36px; }
     .card .info { padding-left: 0; padding-bottom: 0; }
     .card h3 { font-size: 28px; }
+    .card p.credo { font-size: 16px; }
     .card p { max-width: none; }
     .how { margin-top: 128px; }
     .how h2 { font-size: 24px; }
@@ -208,6 +215,7 @@
       <div class="vtag">支付宝智能体涌现奖 · 参赛作品</div>
       <div class="stage"><img src="shots/obj_fansign.png" alt="饭签签筒"></div>
       <div class="info">
+        <span class="no">01</span>
         <h3>饭签 · 美食摇签</h3>
         <p>把「今天吃什么」做成一支签。<br><b>180 支签文库</b>，时段加权摇签。</p>
         <p class="credo">「犹豫不是缺选项，是缺一个替你落定的仪式。」</p>
@@ -219,6 +227,7 @@
       <div class="vtag">小红书小工具 · 已上架</div>
       <div class="stage"><img src="shots/obj_huaxin.png" alt="花信月历 · 工笔山茶"></div>
       <div class="info">
+        <span class="no">02</span>
         <h3>花信月历</h3>
         <p>先把花供上案头。<br>二十四节气做成每天可以打开的花历，随节气翻页。</p>
         <p class="credo">「效率之外，工具也可以是案头供着的一枝花。」</p>
@@ -230,6 +239,7 @@
       <div class="vtag">H5 + 微信小游戏</div>
       <div class="stage"><img src="shots/cat_ball.png" alt="围巾猫"></div>
       <div class="info">
+        <span class="no">03</span>
         <h3>毛线球 · 围巾猫</h3>
         <p>掉落合成游戏。<br>齐白石式水墨，围巾猫 IP 主体。</p>
         <p class="credo">「合成的爽感不必吵闹，水墨也接得住。」</p>
@@ -241,6 +251,7 @@
       <div class="vtag">微信小程序 · 已发布</div>
       <div class="stage"><img src="shots/obj_yusheng_dog.png" alt="余生假期账本 · 窗边的西高地"></div>
       <div class="info">
+        <span class="no">04</span>
         <h3>余生假期账本</h3>
         <p>把时间做成看得见的刻度。<br>人生不总按计划发生。</p>
         <p class="credo">「时间不用被管理，先让它被看见。」</p>
@@ -261,6 +272,7 @@
         </div>
       </div>
       <div class="info">
+        <span class="no">05</span>
         <h3>画家测测</h3>
         <p>八道小题，认领你的灵魂画风。<br><b>结果只是一场好玩的误会，画才是真的</b>。</p>
         <p class="credo">「答案可以错，画不会。」</p>
@@ -272,6 +284,7 @@
       <div class="vtag">国风剧情 · 研发中</div>
       <div class="stage"><img src="shots/obj_taoling.png" alt="山居雅事 · 桃林"></div>
       <div class="info">
+        <span class="no">06</span>
         <h3>山居雅事</h3>
         <p>桃花源意境的山居世界。<br>庭院照料让桃枝逐日成长，四般雅事里走出崔护六折。</p>
         <p class="credo">「把日子过成雅事，让雅事长出剧情。」</p>
@@ -285,6 +298,7 @@
         <div class="obj-galaxy"><img src="shots/obj_galaxy.png" alt="语言银河 · 词源星图"></div>
       </div>
       <div class="info">
+        <span class="no">07</span>
         <h3>语言银河</h3>
         <p>每个词是一颗星。<br>在词源星图间跃迁，探索词与词的亲缘。</p>
         <p class="credo">「词不是背会的，是一场一场遇见的。」</p>
