@@ -8,13 +8,19 @@
   设计规格（模数系统，一切尺寸可复算）
   ─────────────────────────────
   基模数 M = 8px；全部间距与尺寸为 M 的整数倍。
-  字阶（五档）：96 / 40 / 20 / 15 / 12
+  字阶（六档）：96 / 56 / 40 / 20 / 15 / 12
   间距序列：8 · 16 · 24 · 40 · 64 · 96
   版心：1040 = 64(边距) ×2 + 320(物件列) + 64(沟) + 528(文字列)
   线：零。秩序全部来自对齐、字距与留白
   圆角：卡 8(=M)，印 2
   字距：大字收紧（标题 0.05em），小字放松（标签 0.32em）；行高 1.9
-  色：墨 #1b1b1b · 纸 #f4f2ec · 朱 #b53225（全页唯一彩，印即朱红——物件自身逻辑不为配色让步）
+  色：墨 #1b1b1b · 纸 #f7f5ef（无涂布纸暖白）· 朱 #b53225（全页唯一彩，印即朱红——物件自身逻辑不为配色让步）
+  画册语言（2026-11-28 用户定方向「美术馆画册做到极致」）：
+  暖纸白打底 · 首屏图录题签 · 扉页 56px · 图版编号 壹—柒 · 尾页版权页 colophon
+  一版一色（2026-11-28 用户确认试版）：印记层（墨纸+朱印+字阶+网格）管跨图版可识别；
+  每图版强调位穿该作品世界色（取自真实物件采样，文字对比 ≥4.5:1）：
+  壹 竹木赭 #8a6234 · 贰 花青绿 #55705a · 叁 水墨青 #3f5e8f · 肆 暮蓝 #5c6e94
+  伍 藤黄 #7d6214 · 陆 桃粉 #965858 · 柒 星紫 #505096
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,7 +30,7 @@
     --ink-50: rgba(27,27,27,0.50);
     --ink-40: rgba(27,27,27,0.40);
     --hairline: rgba(27,27,27,0.12);
-    --paper: #ffffff;
+    --paper: #f7f5ef;
     --vermilion: #b53225;
   }
   body {
@@ -36,8 +42,11 @@
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 160px 64px 192px; }
 
-  /* ===== 首屏：大字 + 印 ===== */
-  .name-row { display: flex; align-items: flex-start; gap: 24px; }
+  /* ===== 首屏：图录题签 + 大字 + 印 ===== */
+  .cover-tag {
+    font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em;
+  }
+  .name-row { display: flex; align-items: flex-start; gap: 24px; margin-top: 16px; }
   .name {
     font-family: "Noto Serif CJK SC", serif;
     font-size: 96px; font-weight: 700; letter-spacing: 0.06em;
@@ -59,13 +68,13 @@
   .intent b { color: var(--ink); font-weight: 700; }
   .intent .dash { color: var(--ink-40); }
 
-  /* ===== 策展理念：美术馆进门那面墙 ===== */
-  .manifesto { margin-top: 64px; max-width: 640px; }
+  /* ===== 扉页：策展理念 ===== */
+  .manifesto { margin-top: 96px; max-width: 640px; }
   .manifesto .tag { font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em; }
   .manifesto h2 {
     font-family: "Noto Serif CJK SC", serif;
-    font-size: 40px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3;
-    margin-top: 16px;
+    font-size: 56px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3;
+    margin-top: 24px;
   }
   .manifesto p { margin-top: 24px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.02em; line-height: 1.9; max-width: 480px; }
 
@@ -121,7 +130,7 @@
   .card .tag { font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em; }
   .card .no {
     font-family: "Noto Serif CJK SC", serif;
-    font-size: 12px; color: var(--ink-40); letter-spacing: 0.18em;
+    font-size: 12px; color: var(--accent, var(--ink-40)); letter-spacing: 0.32em;
   }
   .card h3 {
     font-family: "Noto Serif CJK SC", serif;
@@ -136,7 +145,7 @@
     margin-top: 32px;
   }
   .card a {
-    display: inline-block; margin-top: 40px; font-size: 12px; font-weight: 400; color: var(--ink-60);
+    display: inline-block; margin-top: 40px; font-size: 12px; font-weight: 400; color: var(--accent, var(--ink-60));
     text-decoration: none; letter-spacing: 0.18em;
     align-self: flex-start;
   }
@@ -158,6 +167,12 @@
   .how li::before { content: "·"; position: absolute; left: 0; color: var(--ink-40); }
   .how li b { color: var(--ink); font-weight: 700; }
 
+  /* ===== 版权页 colophon：画册的最后一页 ===== */
+  .colophon {
+    margin-top: 160px; padding-bottom: 8px;
+    font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em;
+  }
+
   /* ===== 联系 ===== */
   .contact { margin-top: 160px; padding-bottom: 32px; }
   .contact p { margin-top: 16px; }
@@ -171,7 +186,7 @@
     .seal { width: 32px; height: 32px; font-size: 11px; margin-top: 4px; }
     .intent { margin-top: 24px; flex-wrap: wrap; gap: 8px; font-size: 13px; }
     .manifesto { margin-top: 48px; }
-    .manifesto h2 { font-size: 28px; }
+    .manifesto h2 { font-size: 32px; }
     .works { margin-top: 120px; gap: 128px; }
     .card { grid-template-columns: 1fr; min-height: auto; }
     .card .vtag { writing-mode: horizontal-tb; padding: 0 0 16px; }
@@ -187,6 +202,7 @@
     .how { margin-top: 128px; }
     .how h2 { font-size: 24px; }
     .contact { margin-top: 96px; }
+    .colophon { margin-top: 96px; }
   }
 </style>
 </head>
@@ -195,6 +211,7 @@
 
   <!-- 首屏 -->
   <div>
+    <div class="cover-tag">作品图录 · 二〇二六</div>
     <div class="name-row">
       <div class="name">梅超</div>
       <div class="seal">梅超</div>
@@ -211,11 +228,11 @@
   <!-- 作品：竖排标签 · 发丝基线展台 · 右列文字 -->
   <div class="works">
 
-    <div class="card">
+    <div class="card" style="--accent:#8a6234">
       <div class="vtag">支付宝智能体涌现奖 · 参赛作品</div>
       <div class="stage"><img src="shots/obj_fansign.png" alt="饭签签筒"></div>
       <div class="info">
-        <span class="no">01</span>
+        <span class="no">图版 · 壹</span>
         <h3>饭签 · 美食摇签</h3>
         <p>把「今天吃什么」做成一支签。<br><b>180 支签文库</b>，时段加权摇签。</p>
         <p class="credo">「犹豫不是缺选项，是缺一个替你落定的仪式。」</p>
@@ -223,11 +240,11 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="--accent:#55705a">
       <div class="vtag">小红书小工具 · 已上架</div>
       <div class="stage"><img src="shots/obj_huaxin.png" alt="花信月历 · 工笔山茶"></div>
       <div class="info">
-        <span class="no">02</span>
+        <span class="no">图版 · 贰</span>
         <h3>花信月历</h3>
         <p>先把花供上案头。<br>二十四节气做成每天可以打开的花历，随节气翻页。</p>
         <p class="credo">「效率之外，工具也可以是案头供着的一枝花。」</p>
@@ -235,11 +252,11 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="--accent:#3f5e8f">
       <div class="vtag">H5 + 微信小游戏</div>
       <div class="stage"><img src="shots/cat_ball.png" alt="围巾猫"></div>
       <div class="info">
-        <span class="no">03</span>
+        <span class="no">图版 · 叁</span>
         <h3>毛线球 · 围巾猫</h3>
         <p>掉落合成游戏。<br>齐白石式水墨，围巾猫 IP 主体。</p>
         <p class="credo">「合成的爽感不必吵闹，水墨也接得住。」</p>
@@ -247,11 +264,11 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="--accent:#5c6e94">
       <div class="vtag">微信小程序 · 已发布</div>
       <div class="stage"><img src="shots/obj_yusheng_dog.png" alt="余生假期账本 · 窗边的西高地"></div>
       <div class="info">
-        <span class="no">04</span>
+        <span class="no">图版 · 肆</span>
         <h3>余生假期账本</h3>
         <p>把时间做成看得见的刻度。<br>人生不总按计划发生。</p>
         <p class="credo">「时间不用被管理，先让它被看见。」</p>
@@ -259,7 +276,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="--accent:#7d6214">
       <div class="vtag">小红书小工具 · 已上架</div>
       <div class="stage">
         <div class="obj-dots">
@@ -272,7 +289,7 @@
         </div>
       </div>
       <div class="info">
-        <span class="no">05</span>
+        <span class="no">图版 · 伍</span>
         <h3>画家测测</h3>
         <p>八道小题，认领你的灵魂画风。<br><b>结果只是一场好玩的误会，画才是真的</b>。</p>
         <p class="credo">「答案可以错，画不会。」</p>
@@ -280,11 +297,11 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="--accent:#965858">
       <div class="vtag">国风剧情 · 研发中</div>
       <div class="stage"><img src="shots/obj_taoling.png" alt="山居雅事 · 桃林"></div>
       <div class="info">
-        <span class="no">06</span>
+        <span class="no">图版 · 陆</span>
         <h3>山居雅事</h3>
         <p>桃花源意境的山居世界。<br>庭院照料让桃枝逐日成长，四般雅事里走出崔护六折。</p>
         <p class="credo">「把日子过成雅事，让雅事长出剧情。」</p>
@@ -292,13 +309,13 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="--accent:#505096">
       <div class="vtag">Web + 微信小程序</div>
       <div class="stage">
         <div class="obj-galaxy"><img src="shots/obj_galaxy.png" alt="语言银河 · 词源星图"></div>
       </div>
       <div class="info">
-        <span class="no">07</span>
+        <span class="no">图版 · 柒</span>
         <h3>语言银河</h3>
         <p>每个词是一颗星。<br>在词源星图间跃迁，探索词与词的亲缘。</p>
         <p class="credo">「词不是背会的，是一场一场遇见的。」</p>
@@ -324,6 +341,9 @@
     <div class="tag">联系</div>
     <p><a href="mailto:meichaow@qq.com">meichaow@qq.com</a></p>
   </div>
+
+  <!-- 版权页 -->
+  <div class="colophon">梅超作品集 · 图版七帧 · 二〇二六年冬 · 广州</div>
 
 </div>
 </body>
