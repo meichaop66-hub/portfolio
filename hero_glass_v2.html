@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梅超 · 作品集 — 墨与玻璃 v3</title>
+<!--
+  设计规格（模数系统，一切尺寸可复算）
+  ─────────────────────────────
+  基模数 M = 8px；全部间距与尺寸为 M 的整数倍。
+  字阶（四档）：96 / 40 / 15 / 12
+  间距序列：8 · 16 · 24 · 40 · 64 · 96
+  版心：1040 = 64(边距) ×2 + 320(物件列) + 64(沟) + 528(文字列)
+  线：零。秩序全部来自对齐、字距与留白
+  圆角：卡 8(=M)，印 2
+  字距：标题 0.18em，标签 0.32em
+  色：墨 #1b1b1b · 纸 #f4f2ec · 朱 #b53225（全页唯一彩）
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #1b1b1b;
+    --ink-60: rgba(27,27,27,0.60);
+    --ink-40: rgba(27,27,27,0.40);
+    --hairline: rgba(27,27,27,0.12);
+    --paper: #ffffff;
+    --vermilion: #b53225;
+  }
+  body {
+    font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 160px 64px 192px; }
+
+  /* ===== 首屏：大字 + 印 ===== */
+  .name-row { display: flex; align-items: flex-start; gap: 24px; }
+  .name {
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 96px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--ink); line-height: 1;
+  }
+  .seal {
+    width: 40px; height: 40px; margin-top: 8px;
+    background: var(--vermilion); color: #f7f6f2;
+    font-family: "Noto Serif CJK SC", serif; font-weight: 700;
+    font-size: 14px; line-height: 1.3;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    writing-mode: vertical-rl;
+  }
+  .intent {
+    margin-top: 40px; font-size: 15px; color: var(--ink-60); letter-spacing: 0.08em;
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .intent b { color: var(--ink); font-weight: 700; }
+  .intent .dash { color: var(--ink-40); }
+
+  /* ===== 数字带：表格式秩序，发丝线分隔，无浮卡 ===== */
+  .stats {
+    margin-top: 64px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat { padding: 32px 24px 28px; }
+  .stat b {
+    display: block; font-family: "Noto Serif CJK SC", serif;
+    font-size: 40px; font-weight: 700; color: var(--ink); line-height: 1.1;
+  }
+  .stat b small { font-size: 14px; font-weight: 400; letter-spacing: 0.1em; }
+  .stat span { display: block; margin-top: 8px; font-size: 12px; color: var(--ink-60); letter-spacing: 0.32em; }
+
+  /* ===== 作品区 ===== */
+  .works { margin-top: 200px; display: flex; flex-direction: column; gap: 200px; }
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 320px 1fr;
+    column-gap: 0;
+    align-items: stretch;
+    min-height: 432px;
+  }
+  /* 竖排标签：日本语法点，立于物件左侧 */
+  .card .vtag {
+    writing-mode: vertical-rl;
+    font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em;
+    padding-top: 8px;
+  }
+  /* 展台：物件立于发丝基线上，底部对齐 */
+  .card .stage {
+    display: flex; align-items: flex-end; justify-content: center;
+    height: 432px;
+    padding-bottom: 40px;
+  }
+  .card .stage img {
+    display: block; max-width: 248px; max-height: 296px; width: auto; height: auto;
+    filter: drop-shadow(0 12px 20px rgba(27,27,27,0.08)) drop-shadow(0 2px 5px rgba(27,27,27,0.04));
+  }
+  /* 符号物件：与插画物件同一展台语言，无框无卡 */
+  .obj-num { text-align: center; padding-bottom: 40px; }
+  .obj-num b {
+    display: block; font-family: "Noto Serif CJK SC", serif;
+    font-size: 64px; font-weight: 700; color: var(--ink); line-height: 1;
+    letter-spacing: 0.02em;
+    filter: drop-shadow(0 12px 20px rgba(27,27,27,0.08)) drop-shadow(0 2px 5px rgba(27,27,27,0.04));
+  }
+  .obj-num span {
+    display: block; margin-top: 24px; font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em;
+  }
+  .obj-dots {
+    display: grid; grid-template-columns: repeat(3, 44px); gap: 48px;
+    justify-content: center; padding-bottom: 40px;
+  }
+  .obj-dots i {
+    display: block; width: 44px; height: 44px; border-radius: 50%;
+    filter: drop-shadow(0 10px 14px rgba(27,27,27,0.10)) drop-shadow(0 2px 4px rgba(27,27,27,0.05));
+  }
+  .card .info {
+    padding-left: 64px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-bottom: 40px;
+  }
+  .card .tag { font-size: 12px; color: var(--ink-40); letter-spacing: 0.32em; }
+  .card h3 {
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 40px; font-weight: 700; color: var(--ink);
+    margin-top: 16px; letter-spacing: 0.18em; line-height: 1.3;
+  }
+  .card p { margin-top: 24px; font-size: 14px; color: var(--ink-60); max-width: 400px; letter-spacing: 0.06em; line-height: 2.1; }
+  .card p b { color: var(--ink); font-weight: 700; }
+  .card a {
+    display: inline-block; margin-top: 40px; font-size: 12px; font-weight: 400; color: var(--ink-60);
+    text-decoration: none; letter-spacing: 0.18em;
+    align-self: flex-start;
+  }
+
+  /* ===== 我怎么工作：纯文字，零线段 ===== */
+  .how { margin-top: 160px; max-width: 640px; }
+  .how h2 {
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 40px; font-weight: 700; letter-spacing: 0.18em; line-height: 1.3;
+    margin-top: 16px;
+  }
+  .how ul { list-style: none; margin-top: 40px; }
+  .how li { font-size: 15px; color: var(--ink-60); letter-spacing: 0.02em; margin-top: 24px; padding-left: 24px; position: relative; }
+  .how li::before { content: "·"; position: absolute; left: 0; color: var(--ink-40); }
+  .how li b { color: var(--ink); font-weight: 700; }
+
+  /* ===== 联系 ===== */
+  .contact { margin-top: 128px; padding-bottom: 32px; }
+  .contact p { margin-top: 16px; }
+  .contact a { font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首屏 -->
+  <div>
+    <div class="name-row">
+      <div class="name">梅超</div>
+      <div class="seal">梅超</div>
+    </div>
+    <div class="intent"><b>AI 产品经理</b><span>·</span><span>AI Native 工作方式实践者</span><span class="dash">——</span><span>定方向、定标准、验产物</span></div>
+
+    <div class="stats">
+      <div class="stat"><b>180 <small>支</small></b><span>签文库 · 涌现奖参赛</span></div>
+      <div class="stat"><b>35+</b><span>AI 技能资产</span></div>
+      <div class="stat"><b>7 <small>款</small></b><span>上线产品</span></div>
+      <div class="stat"><b>9 <small>年</small></b><span>一线客户经历</span></div>
+    </div>
+  </div>
+
+  <!-- 作品：竖排标签 · 发丝基线展台 · 右列文字 -->
+  <div class="works">
+
+    <div class="card">
+      <div class="vtag">支付宝智能体涌现奖 · 参赛作品</div>
+      <div class="stage"><img src="shots/obj_fansign.png" alt="饭签签筒"></div>
+      <div class="info">
+        <h3>饭签 · 美食摇签</h3>
+        <p>把「今天吃什么」做成一支签。<br><b>180 支签文库</b>，时段加权摇签。</p>
+        <a href="https://fansign.pages.dev" target="_blank">打开作品 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="vtag">小红书小工具 · 已上架</div>
+      <div class="stage"><img src="shots/obj_huaxin.png" alt="花信月历 · 工笔山茶"></div>
+      <div class="info">
+        <h3>花信月历</h3>
+        <p>先把花供上案头。<br>二十四节气做成每天可以打开的花历，随节气翻页。</p>
+        <a href="https://huaxin-widget.pages.dev" target="_blank">打开作品 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="vtag">H5 + 微信小游戏</div>
+      <div class="stage"><img src="shots/cat_ball.png" alt="围巾猫"></div>
+      <div class="info">
+        <h3>毛线球 · 围巾猫</h3>
+        <p>掉落合成游戏。<br>齐白石式水墨，围巾猫 IP 主体。</p>
+        <a href="https://maoxian-game.pages.dev" target="_blank">打开作品 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="vtag">微信小程序 · 已发布</div>
+      <div class="stage">
+        <div class="obj-num">
+          <b>14,141</b>
+          <span>已走过的日子</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3>余生假期账本</h3>
+        <p>把时间做成看得见的刻度。<br>人生不总按计划发生。</p>
+        <a href="https://github.com/meichaop66-hub" target="_blank">打开作品 →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="vtag">小红书小工具 · 已上架</div>
+      <div class="stage">
+        <div class="obj-dots">
+          <i style="background:#b9c3cf"></i>
+          <i style="background:#bd9f93"></i>
+          <i style="background:#a3925f"></i>
+          <i style="background:#9d8d5c"></i>
+          <i style="background:#8298ab"></i>
+          <i style="background:#ad7f63"></i>
+        </div>
+      </div>
+      <div class="info">
+        <h3>画家测测</h3>
+        <p>八道小题，认领你的灵魂画风。<br><b>结果只是一场好玩的误会，画才是真的</b>。</p>
+        <a href="https://github.com/meichaop66-hub" target="_blank">打开作品 →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 我怎么工作 -->
+  <div class="how">
+    <div class="tag">我怎么工作</div>
+    <h2>定方向、定标准、验产物</h2>
+    <ul>
+      <li>不写长文档，先做出能玩的东西——<b>作品代替年限</b>，判断力长在产物里。</li>
+      <li>把重复判断沉淀成标准：35+ AI 技能资产、180 支签文库，都是可以被复用的判断。</li>
+      <li>AI 负责工艺，人负责品味；我的日常是把「差不多」逼到「刚刚好」。</li>
+    </ul>
+  </div>
+
+  <!-- 联系 -->
+  <div class="contact">
+    <div class="tag">联系</div>
+    <p><a href="https://github.com/meichaop66-hub" target="_blank">github.com/meichaop66-hub →</a></p>
+  </div>
+
+</div>
+</body>
+</html>

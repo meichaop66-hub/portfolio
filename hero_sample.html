@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梅超 · 作品集 — 首屏小样</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+    background: #f7f6f2;
+    color: #1a1a1a;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 72px 48px 96px; }
+
+  /* ===== 首屏：纸面 ===== */
+  .hero { position: relative; padding: 24px 0 0; }
+  .name-row { display: flex; align-items: flex-start; gap: 28px; }
+  .name {
+    font-family: "Noto Serif CJK SC", serif;
+    font-size: 96px; font-weight: 700; letter-spacing: 28px;
+    color: #000; line-height: 1.05;
+  }
+  /* 齐白石印章试验：全页唯一彩色 */
+  .seal {
+    width: 44px; height: 44px; margin-top: 14px;
+    background: #b53225; color: #f7f6f2;
+    font-family: "Noto Serif CJK SC", serif; font-weight: 700;
+    font-size: 15px; line-height: 1.25; letter-spacing: 1px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(181,50,37,0.35);
+    writing-mode: vertical-rl;
+  }
+  .intent { margin-top: 18px; font-size: 15px; color: #3a3a3a; letter-spacing: 2px; }
+  .intent b { color: #000; }
+
+  /* ===== 液态玻璃数字卡 ===== */
+  .stats { display: flex; gap: 18px; margin-top: 44px; }
+  .glass {
+    background: rgba(255,255,255,0.55);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10),
+                inset 0 1px 0 rgba(255,255,255,0.85),
+                inset 0 -1px 0 rgba(0,0,0,0.04);
+  }
+  .stat { flex: 1; padding: 22px 12px 18px; text-align: center; }
+  .stat b { display: block; font-family: "Noto Serif CJK SC", serif; font-size: 30px; font-weight: 700; color: #000; line-height: 1.2; }
+  .stat b small { font-size: 14px; }
+  .stat span { display: block; margin-top: 6px; font-size: 11.5px; color: #6e6e6e; letter-spacing: 1.5px; }
+
+  /* ===== 图版：装裱的截图 ===== */
+  .plate { margin-top: 88px; }
+  .plate-frame { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.16); }
+  .plate-frame img { display: block; width: 100%; }
+  /* 玻璃图注条：浮在画面下沿 */
+  .caption {
+    position: absolute; left: 24px; right: 24px; bottom: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; border-radius: 16px;
+  }
+  .caption .t { font-family: "Noto Serif CJK SC", serif; font-size: 19px; font-weight: 700; color: #000; }
+  .caption .d { font-size: 12px; color: #3c3c3c; letter-spacing: 1px; margin-top: 1px; }
+  .caption a {
+    font-size: 13px; font-weight: 700; color: #000; text-decoration: none;
+    border-bottom: 1.5px solid #000; padding-bottom: 2px; white-space: nowrap; margin-left: 24px;
+  }
+  .plate-note { margin-top: 14px; font-size: 11px; color: #9a9a9a; letter-spacing: 2px; text-align: center; }
+
+  /* ===== 玻璃手感三档对比 ===== */
+  .lab { margin-top: 88px; }
+  .lab h2 { font-size: 15px; letter-spacing: 4px; color: #000; margin-bottom: 20px; }
+  .lab h2 .en { font-size: 10px; color: #9a9a9a; letter-spacing: 1.5px; font-weight: 400; margin-left: 10px; }
+  .lab-row { position: relative; border-radius: 12px; overflow: hidden; }
+  .lab-row img { display: block; width: 100%; }
+  .lab-cards { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around; }
+  .lab-card { width: 220px; padding: 18px 20px; border-radius: 18px; text-align: center; }
+  .lab-card b { font-family: "Noto Serif CJK SC", serif; font-size: 17px; color: #000; display: block; }
+  .lab-card span { font-size: 11px; color: #444; letter-spacing: 1px; }
+  .ga { background: rgba(255,255,255,0.35); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3); }
+  .gb { background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+  .gc { background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(30px) saturate(1.2); backdrop-filter: blur(30px) saturate(1.2); }
+  .lab-cards .glass { border: 1px solid rgba(255,255,255,0.65); box-shadow: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.85); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首屏 -->
+  <div class="hero">
+    <div class="name-row">
+      <div class="name">梅 超</div>
+      <div class="seal">梅超</div>
+    </div>
+    <div class="intent"><b>AI 产品经理</b> · AI Native 工作方式实践者 —— 定方向、定标准、验产物</div>
+
+    <div class="stats">
+      <div class="stat glass"><b>180 <small>支</small></b><span>签文库 · 涌现奖参赛</span></div>
+      <div class="stat glass"><b>35+</b><span>AI 技能资产</span></div>
+      <div class="stat glass"><b>7 <small>款</small></b><span>上线产品</span></div>
+      <div class="stat glass"><b>9 <small>年</small></b><span>一线客户经历</span></div>
+    </div>
+  </div>
+
+  <!-- 图版示例：饭签 -->
+  <div class="plate">
+    <div class="plate-frame">
+      <img src="shots/fansign.png" alt="饭签 · 美食摇签">
+      <div class="caption glass">
+        <div>
+          <div class="t">饭签 · 美食摇签</div>
+          <div class="d">支付宝智能体涌现奖参赛 · 180 支签文库 · 摇签跳外卖</div>
+        </div>
+        <a href="https://fansign.pages.dev" target="_blank">打开作品 →</a>
+      </div>
+    </div>
+    <div class="plate-note">图版装裱示例 —— 彩色截图 + 玻璃图注条浮于画面下沿</div>
+  </div>
+
+  <!-- 玻璃手感三档对比 -->
+  <div class="lab">
+    <h2>玻璃手感 <span class="en">GLASS PRESETS</span></h2>
+    <div class="lab-row">
+      <img src="shots/huaxin.png" alt="玻璃手感对比底图">
+      <div class="lab-cards">
+        <div class="lab-card glass ga"><b>A · 轻</b><span>透得多，纸感仍在</span></div>
+        <div class="lab-card glass gb"><b>B · 中</b><span>当前首屏用的档位</span></div>
+        <div class="lab-card glass gc"><b>C · 重</b><span>最接近实心白卡</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
