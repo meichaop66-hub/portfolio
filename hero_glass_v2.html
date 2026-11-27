@@ -14,7 +14,7 @@
   线：零。秩序全部来自对齐、字距与留白
   圆角：卡 8(=M)，印 2
   字距：大字收紧（标题 0.05em），小字放松（标签 0.32em）；行高 1.9
-  色：墨 #1b1b1b · 纸 #f4f2ec · 全页无彩（与简历黑白版同源，印用墨色）
+  色：墨 #1b1b1b · 纸 #f4f2ec · 朱 #b53225（全页唯一彩，印即朱红——物件自身逻辑不为配色让步）
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -25,7 +25,7 @@
     --ink-40: rgba(27,27,27,0.40);
     --hairline: rgba(27,27,27,0.12);
     --paper: #ffffff;
-    --accent: var(--ink);
+    --vermilion: #b53225;
   }
   body {
     font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
@@ -45,7 +45,7 @@
   }
   .seal {
     width: 40px; height: 40px; margin-top: 8px;
-    background: var(--ink); color: #ffffff;
+    background: var(--vermilion); color: #f7f6f2;
     font-family: "Noto Serif CJK SC", serif; font-weight: 700;
     font-size: 14px; line-height: 1.3;
     display: flex; align-items: center; justify-content: center;
