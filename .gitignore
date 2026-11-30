@@ -1,0 +1,9 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+# 临时工作区
+.tmp/
+# 临时文件
+*.tmp
+*.swp
+*~
