@@ -1,6 +1,8 @@
 # portfolio
 
-> 治理口径：唯一主纲在 `standards-governance` 0.3.0《质量保障与产审分离规范》（已生效 2026-11-30）。先到规范仓找规矩，要具体方法再去索引（`agent-skills-lab`、`design-philosophy` 退回按需索引）。本仓只写角色名，不绑智能体名。
+> 文档状态：生命周期为已决定（作品集静态站，2026-12-08 起按新两主仓对齐）｜证据成熟度：待验证为主，页面与版式细节以文件内注释为准。
+>
+> 现行基础：[core-standards](https://github.com/meichaop66-hub/core-standards) 为通用基础规范；[professional-capabilities](https://github.com/meichaop66-hub/professional-capabilities) 仅在涉及 Skills/专业工作流/工具与平台适配的专业资产时适用，不得机械套用。历史回溯：`standards-governance`（旧治理 0.3.0）、`agent-skills-lab`、`design-philosophy` 等已归档仓仅作历史参考，不作现行运行时权威。
 
 ## 定位
 
@@ -12,8 +14,8 @@
 - `hero_sample.html`：hero 样例
 - `shots/`：各作品图版（fansign、huaxin、maoxian、painter、yusheng 等）
 
-生产—审查—合入走内部单 PR 环：文档修订员生产 → 文档审查员复核 → 全库合入员合入。
+生产—审查—合入走统一 PR 环：修订员生产 → 独立审查员复核 → 独立合并员核验 head 未变后合入（支柱二生产与审核分离；本仓只写角色名，不绑智能体名）。
 
 ## 关联索引
 
-- 路由登记在 `agent-skills-lab` 按需索引；规矩以规范仓 0.3.0 为准。
+- 历史路由曾登记在 `agent-skills-lab`（已归档，仅作历史追溯）；现行规矩以 [core-standards](https://github.com/meichaop66-hub/core-standards) 为准。
