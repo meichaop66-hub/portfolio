@@ -2,9 +2,9 @@
 
 > 治理主纲：协作体系唯一主纲为 [`standards-governance`](https://github.com/meichaop66-hub/standards-governance)（《质量保障与产审分离规范》新任务默认适用 0.3.1，0.3.0 仅用于历史追溯，已于 2026-12-01 合入 main 生效）；冲突时以 standards-governance 为准，本文件不复制其正文，只引用。
 
-> 文档状态：生命周期为已生效（作品集静态站，2026-12-08 起按新两主仓对齐）｜证据成熟度：待验证为主，页面与版式细节以文件内注释为准。
+> 文档状态：现行（作品集静态站，现行口径 standards-governance 0.3.1（2026-12-01 合入 main 生效））｜待验证为主，页面与版式细节以文件内注释为准。
 >
-> 现行基础：[standards-governance](https://github.com/meichaop66-hub/standards-governance) 为通用基础规范；[agent-skills-lab](https://github.com/meichaop66-hub/agent-skills-lab) 仅在涉及 Skills/专业工作流/工具与平台适配的专业资产时适用，不得机械套用。历史回溯：`standards-governance`（旧治理 0.3.0）、`agent-skills-lab`、`design-philosophy` 等按需索引仓仅作历史参考，不作现行运行时权威。
+> 现行基础：[standards-governance](https://github.com/meichaop66-hub/standards-governance) 为通用基础规范；[agent-skills-lab](https://github.com/meichaop66-hub/agent-skills-lab) 仅在涉及 Skills/专业工作流/工具与平台适配的专业资产时适用，不得机械套用。历史回溯：standards-governance 0.3.1 为现行主纲（2026-12-01 合入 main 生效）；agent-skills-lab 与 design-philosophy 按需索引。
 
 ## 定位
 
